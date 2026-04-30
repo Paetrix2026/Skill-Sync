@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project - SKILLSYNC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .create-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+        }
+
+        .create-project-container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .create-project-container h1 {
+            text-align: center;
+            color: #f1f5f9;
+            margin-bottom: 0.5rem;
+            font-size: 1.75rem;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.6rem;
+            font-size: 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            color: #f1f5f9;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #64748b;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 6rem;
+        }
+
+        .skill-row {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr auto;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            align-items: center;
+        }
+
+        .skill-row select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 0.65rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: rgba(15, 23, 42, 0.65);
+            color: #f1f5f9;
+            font-size: 1rem;
+            appearance: none;
+        }
+
+        .skill-row button.remove-skill,
+        .add-skill {
+            background: linear-gradient(135deg, #c8102e 0%, #ff1f2e 100%);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .skill-row button.remove-skill:hover,
+        .add-skill:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(200, 16, 46, 0.18);
+        }
+
+        .add-skill {
+            display: inline-flex;
+            margin-top: 0.75rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .create-button,
+        .cancel-button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.6rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .create-button {
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            color: white;
+            box-shadow: 0 10px 20px rgba(20, 184, 166, 0.2);
+        }
+
+        .create-button:hover {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            box-shadow: 0 15px 30px rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .cancel-button {
+            background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+            color: white;
+            box-shadow: 0 10px 20px rgba(100, 116, 139, 0.2);
+        }
+
+        .cancel-button:hover {
+            background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+            box-shadow: 0 15px 30px rgba(100, 116, 139, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>SKILLSYNC</h2>
+    </nav>
+
+    <div class="create-page">
+        <div class="create-project-container">
+            <h1>Create New Project</h1>
+            <p class="form-subtitle">Launch your collaborative project</p>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="title">Project Title</label>
+                    <input type="text" id="title" name="title" placeholder="e.g., Mobile App Development" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Project Description</label>
+                    <textarea id="description" name="description" placeholder="Describe your project in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="project_content">Project Details for Collaborators</label>
+                    <textarea id="project_content" name="project_content" placeholder="Enter the content or instructions collaborators will see..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Required Role</label>
+                    <input type="text" id="role" name="role" placeholder="e.g., Frontend Developer" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Required Skills</label>
+                    <div id="skills-rows">
+                        <div class="skill-row">
+                            <select name="skill_name" required>
+                                <option value="" disabled selected>Select a skill</option>
+                                <option>Python</option>
+                                <option>React</option>
+                                <option>CSS</option>
+                                <option>JavaScript</option>
+                                <option>HTML</option>
+                                <option>Node.js</option>
+                                <option>Flask</option>
+                                <option>Django</option>
+                                <option>SQL</option>
+                                <option>Java</option>
+                            </select>
+                            <select name="mastery_level" required>
+                                <option value="" disabled selected>Select mastery</option>
+                                <option value="beginner-green">Beginner</option>
+                                <option value="intermediate-yellow">Intermediate</option>
+                                <option value="pro-red">Pro</option>
+                            </select>
+                            <button type="button" class="remove-skill">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-skill">Add another skill</button>
+                    <small style="color: #94a3b8; display: block; margin-top: 0.5rem;">Choose skills from the list and assign a mastery level. These will display as color-coded badges.</small>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="create-button">Create Project</button>
+                    <a href="/dashboard" class="cancel-button">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const skillsRows = document.getElementById('skills-rows');
+        const addSkillButton = document.querySelector('.add-skill');
+
+        function createSkillRow() {
+            const row = document.createElement('div');
+            row.className = 'skill-row';
+            row.innerHTML = `
+                <select name="skill_name" required>
+                    <option value="" disabled selected>Select a skill</option>
+                    <option>Python</option>
+                    <option>React</option>
+                    <option>CSS</option>
+                    <option>JavaScript</option>
+                    <option>HTML</option>
+                    <option>Node.js</option>
+                    <option>Flask</option>
+                    <option>Django</option>
+                    <option>SQL</option>
+                    <option>Java</option>
+                </select>
+                <select name="mastery_level" required>
+                    <option value="" disabled selected>Select mastery</option>
+                    <option value="beginner-green">Beginner</option>
+                    <option value="intermediate-yellow">Intermediate</option>
+                    <option value="pro-red">Pro</option>
+                </select>
+                <button type="button" class="remove-skill">Remove</button>
+            `;
+            row.querySelector('.remove-skill').addEventListener('click', () => row.remove());
+            return row;
+        }
+
+        addSkillButton.addEventListener('click', () => {
+            skillsRows.appendChild(createSkillRow());
+        });
+
+        document.querySelectorAll('.remove-skill').forEach(button => {
+            button.addEventListener('click', event => {
+                event.target.closest('.skill-row').remove();
+            });
+        });
+    </script>
+</body>
+</html>

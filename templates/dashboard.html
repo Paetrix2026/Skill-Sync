@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SKILLSYNC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .dashboard-header h1 {
+            color: #f1f5f9;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons a {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.6rem;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(20, 184, 166, 0.2);
+        }
+
+        .action-buttons a:hover {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            box-shadow: 0 8px 12px rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section h2 {
+            color: #f1f5f9;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #14b8a6;
+        }
+
+        .projects-grid,
+        .leaderboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            border-color: rgba(20, 184, 166, 0.2);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .card h3 {
+            color: #f1f5f9;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .card a {
+            color: #14b8a6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .card a:hover {
+            color: #2dd4bf;
+            text-decoration: underline;
+        }
+
+        .leaderboard-card {
+            border-left: 3px solid #14b8a6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem;
+            color: #94a3b8;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 0.8rem;
+            border: 1px dashed rgba(148, 163, 184, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(20, 184, 166, 0.2);
+            color: #2dd4bf;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .rating-badge {
+            background: rgba(236, 72, 153, 0.2);
+            color: #f472b6;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>SKILLSYNC</h2>
+        <div class="nav-links">
+            <a href="/marketplace">Marketplace</a>
+            <a href="/lead_dashboard">Lead Dashboard</a>
+            <a href="/profile/{{ user.id }}">Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Welcome, {{ user.name }} 👋</h1>
+            <div class="action-buttons">
+                <a href="/create_project">+ Create Project</a>
+                <a href="/marketplace">Browse Projects</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Top Rated Members</h2>
+            {% if leaderboard %}
+            <div class="leaderboard-grid">
+                {% for member in leaderboard %}
+                <div class="card leaderboard-card">
+                    <h3>🏆 #{{ loop.index }} {{ member.name }}</h3>
+                    <p><strong>⭐ Rating:</strong> <span class="badge rating-badge">{{ member.average_rating }}/10</span></p>
+                    <p><strong>📊 Reviews:</strong> {{ member.review_count }}</p>
+                    <p><a href="/profile/{{ member.id }}">View Profile →</a></p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>🏆 No leaderboard ratings yet. Participate in projects to build your reputation!</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Your Joined Projects</h2>
+            {% if joined_projects %}
+            <div class="projects-grid">
+                {% for p in joined_projects %}
+                <div class="card">
+                    <h3>{{ p.title }}</h3>
+                    <p>{{ p.description }}</p>
+                    <p><strong>Role:</strong> <span class="badge">{{ p.required_role }}</span></p>
+                    <p><strong>Skills:</strong></p>
+                    <div>
+                        {% for skill in p.required_skills.split(',') %}
+                        {% set parts = skill.strip().split(':') %}
+                        {% if parts[0] %}
+                        {% set choice = parts[1] if parts|length > 1 else '' %}
+                        <span class="badge {% if 'beginner' in choice %}badge-green{% elif 'intermediate' in choice %}badge-yellow{% elif 'pro' in choice %}badge-red{% endif %}">
+                            {{ parts[0] }}{% if choice %} ({{ choice.split('-')[0].capitalize() }}){% endif %}
+                        </span>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 1rem;"><strong>Project Details:</strong></p>
+                    <p style="font-size: 0.9rem;">{{ p.project_content }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>📭 You haven't been accepted into any projects yet. <a href="/marketplace" style="color: #14b8a6;">Browse available projects</a></p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Available Projects</h2>
+            {% if projects %}
+            <div class="projects-grid">
+                {% for p in projects %}
+                <div class="card">
+                    <h3>{{ p.title }}</h3>
+                    <p>{{ p.description }}</p>
+                    <p><strong>🎯 Role:</strong> <span class="badge">{{ p.required_role }}</span></p>
+                    <p><strong>💡 Skills:</strong></p>
+                    <div>
+                        {% for skill in p.required_skills.split(',') %}
+                        {% set parts = skill.strip().split(':') %}
+                        {% if parts[0] %}
+                        {% set choice = parts[1] if parts|length > 1 else '' %}
+                        <span class="badge {% if 'beginner' in choice %}badge-green{% elif 'intermediate' in choice %}badge-yellow{% elif 'pro' in choice %}badge-red{% endif %}">
+                            {{ parts[0] }}{% if choice %} ({{ choice.split('-')[0].capitalize() }}){% endif %}
+                        </span>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    <p><a href="/marketplace">View Details →</a></p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>🔍 No projects available at the moment. Check back soon!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

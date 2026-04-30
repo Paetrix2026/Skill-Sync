@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - SKILLSYNC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .profile-header {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .profile-header h1 {
+            color: #f1f5f9;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            background: rgba(20, 184, 166, 0.05);
+            padding: 1rem;
+            border-radius: 0.6rem;
+            border-left: 2px solid #14b8a6;
+        }
+
+        .info-item label {
+            font-weight: 600;
+            color: #14b8a6;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .info-item p {
+            color: #cbd5e1;
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .section {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section h2 {
+            color: #f1f5f9;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #14b8a6;
+        }
+
+        .section p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.2) 0%, rgba(236, 72, 153, 0.1) 100%);
+            color: #2dd4bf;
+            padding: 1rem;
+            border-radius: 0.6rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(20, 184, 166, 0.1);
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px rgba(20, 184, 166, 0.2);
+            border-color: #14b8a6;
+        }
+
+        .skill-badge.beginner-green {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.16) 0%, rgba(34, 197, 94, 0.08) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.24);
+            color: #d9f99d;
+        }
+
+        .skill-badge.beginner-green:hover {
+            box-shadow: 0 8px 12px rgba(34, 197, 94, 0.18);
+            border-color: rgba(34, 197, 94, 0.4);
+        }
+
+        .skill-badge.intermediate-yellow {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.16) 0%, rgba(234, 179, 8, 0.08) 100%);
+            border: 1px solid rgba(234, 179, 8, 0.24);
+            color: #fde047;
+        }
+
+        .skill-badge.intermediate-yellow:hover {
+            box-shadow: 0 8px 12px rgba(234, 179, 8, 0.18);
+            border-color: rgba(234, 179, 8, 0.4);
+        }
+
+        .skill-badge.pro-red {
+            background: linear-gradient(135deg, rgba(248, 113, 113, 0.16) 0%, rgba(248, 113, 113, 0.08) 100%);
+            border: 1px solid rgba(248, 113, 113, 0.24);
+            color: #fecaca;
+        }
+
+        .skill-badge.pro-red:hover {
+            box-shadow: 0 8px 12px rgba(248, 113, 113, 0.18);
+            border-color: rgba(248, 113, 113, 0.4);
+        }
+
+        .skill-badge .skill-name {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .skill-badge .mastery {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>SKILLSYNC</h2>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/marketplace">Marketplace</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1>{{ user.name }} 👤</h1>
+            <div class="profile-info">
+                <div class="info-item">
+                    <label>📧 Email</label>
+                    <p>{{ user.email }}</p>
+                </div>
+                <div class="info-item">
+                    <label>🏫 College</label>
+                    <p>{{ user.college }}</p>
+                </div>
+                <div class="info-item">
+                    <label>📚 Year</label>
+                    <p>{{ user.year }}</p>
+                </div>
+                <div class="info-item">
+                    <label>🎓 Branch</label>
+                    <p>{{ user.branch }}</p>
+                </div>
+                <div class="info-item">
+                    <label>⭐ Rating</label>
+                    <p>{{ average_rating }}/10</p>
+                </div>
+                <div class="info-item">
+                    <label>🏆 Reputation</label>
+                    <p>{{ user.reputation_score if user.reputation_score else 'N/A' }}</p>
+                </div>
+                <div class="info-item">
+                    <label>✅ Completed</label>
+                    <p>{{ completed_projects if completed_projects is not none else 0 }} projects</p>
+                </div>
+                <div class="info-item">
+                    <label>🎯 Goal</label>
+                    <p>{{ user.goal }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>About</h2>
+            <p>{{ user.bio if user.bio else 'No bio added yet. Update your profile to tell others about yourself!' }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Skills & Expertise</h2>
+            {% if skills %}
+            <div class="skills-grid">
+                {% for s in skills %}
+                <div class="skill-badge {{ s.mastery_level if s.mastery_level else '' }}">
+                    <span class="skill-name">{{ s.skill_name }}</span>
+                    <span class="mastery">{{ s.mastery_level.split('-')[0].capitalize() if s.mastery_level else '' }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>💡 No skills added yet. Update your profile to showcase your expertise!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SKILLSYNC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .register-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .register-container h1 {
+            text-align: center;
+            color: #f1f5f9;
+            margin-bottom: 0.5rem;
+            font-size: 1.75rem;
+        }
+
+        .register-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-grid .form-group:nth-child(3),
+        .form-grid .form-group:nth-child(4),
+        .form-grid .form-group:nth-child(5),
+        .form-grid .form-group:nth-child(6) {
+            grid-column: auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #f1f5f9;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.6rem;
+            font-size: 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            color: #f1f5f9;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #64748b;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 4rem;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 0.75rem;
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            color: white;
+            border: none;
+            border-radius: 0.6rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(20, 184, 166, 0.2);
+        }
+
+        .register-button:hover {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            box-shadow: 0 15px 30px rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .register-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #94a3b8;
+        }
+
+        .register-footer a {
+            color: #14b8a6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .register-footer a:hover {
+            color: #2dd4bf;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>SKILLSYNC</h2>
+    </nav>
+
+    <div class="register-page">
+        <div class="register-container">
+            <h1>Create Account</h1>
+            <p class="register-subtitle">Join SKILLSYNC today</p>
+            
+            <form method="POST">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="college">College</label>
+                        <input type="text" id="college" name="college" placeholder="Your college" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year</label>
+                        <input type="text" id="year" name="year" placeholder="e.g., 2nd Year" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Branch</label>
+                        <input type="text" id="branch" name="branch" placeholder="e.g., CSE" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" name="bio" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="goal">Career Goal</label>
+                        <input type="text" id="goal" name="goal" placeholder="What are your goals?" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Your Skills</label>
+                        <div id="skills-rows" style="display: grid; gap: 0.75rem;">
+                            <div class="skill-row" style="display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 0.75rem; align-items: center;">
+                                <select name="skill_name" required style="padding: 0.75rem 1rem; border-radius: 0.6rem; border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(15, 23, 42, 0.5); color: #f1f5f9; font-size: 1rem; appearance: none;">
+                                    <option value="" disabled selected>Select a skill</option>
+                                    <option>Python</option>
+                                    <option>React</option>
+                                    <option>CSS</option>
+                                    <option>JavaScript</option>
+                                    <option>HTML</option>
+                                    <option>Node.js</option>
+                                    <option>Flask</option>
+                                    <option>Django</option>
+                                    <option>SQL</option>
+                                    <option>Java</option>
+                                </select>
+                                <select name="mastery_level" required style="padding: 0.75rem 1rem; border-radius: 0.6rem; border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(15, 23, 42, 0.5); color: #f1f5f9; font-size: 1rem; appearance: none;">
+                                    <option value="" disabled selected>Select mastery</option>
+                                    <option value="beginner-green">Beginner</option>
+                                    <option value="intermediate-yellow">Intermediate</option>
+                                    <option value="pro-red">Pro</option>
+                                </select>
+                                <button type="button" class="remove-skill" style="background: linear-gradient(135deg, #c8102e 0%, #ff1f2e 100%); color: white; border: none; border-radius: 0.75rem; cursor: pointer; padding: 0.6rem 1rem; font-weight: 700; transition: transform 0.2s ease;">Remove</button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-skill" style="background: linear-gradient(135deg, #c8102e 0%, #ff1f2e 100%); color: white; border: none; border-radius: 0.75rem; cursor: pointer; padding: 0.6rem 1rem; font-weight: 700; display: inline-flex; margin-top: 0.75rem; transition: transform 0.2s ease;">Add another skill</button>
+                    </div>
+
+                    <button type="submit" class="register-button full">Create Account</button>
+                </div>
+            </form>
+
+            <div class="register-footer">
+                <p>Already have an account? <a href="/login">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const skillsRows = document.getElementById('skills-rows');
+        const addSkillButton = document.querySelector('.add-skill');
+
+        function createSkillRow() {
+            const row = document.createElement('div');
+            row.className = 'skill-row';
+            row.style.display = 'grid';
+            row.style.gridTemplateColumns = '1.4fr 1fr auto';
+            row.style.gap = '0.75rem';
+            row.style.alignItems = 'center';
+            row.innerHTML = `
+                <select name="skill_name" required style="padding: 0.75rem 1rem; border-radius: 0.6rem; border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(15, 23, 42, 0.5); color: #f1f5f9; font-size: 1rem; appearance: none;">
+                    <option value="" disabled selected>Select a skill</option>
+                    <option>Python</option>
+                    <option>React</option>
+                    <option>CSS</option>
+                    <option>JavaScript</option>
+                    <option>HTML</option>
+                    <option>Node.js</option>
+                    <option>Flask</option>
+                    <option>Django</option>
+                    <option>SQL</option>
+                    <option>Java</option>
+                </select>
+                <select name="mastery_level" required style="padding: 0.75rem 1rem; border-radius: 0.6rem; border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(15, 23, 42, 0.5); color: #f1f5f9; font-size: 1rem; appearance: none;">
+                    <option value="" disabled selected>Select mastery</option>
+                    <option value="beginner-green">Beginner</option>
+                    <option value="intermediate-yellow">Intermediate</option>
+                    <option value="pro-red">Pro</option>
+                </select>
+                <button type="button" class="remove-skill" style="background: linear-gradient(135deg, #c8102e 0%, #ff1f2e 100%); color: white; border: none; border-radius: 0.75rem; cursor: pointer; padding: 0.6rem 1rem; font-weight: 700; transition: transform 0.2s ease;">Remove</button>
+            `;
+            row.querySelector('.remove-skill').addEventListener('click', () => row.remove());
+            return row;
+        }
+
+        addSkillButton.addEventListener('click', () => {
+            skillsRows.appendChild(createSkillRow());
+        });
+
+        document.querySelectorAll('.remove-skill').forEach(button => {
+            button.addEventListener('click', event => {
+                event.target.closest('.skill-row').remove();
+            });
+        });
+    </script>
+</body>
+</html>

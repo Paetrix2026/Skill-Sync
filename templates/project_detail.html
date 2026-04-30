@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - SKILLSYNC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .project-header {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .project-header h1 {
+            color: #f1f5f9;
+            margin-top: 0;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .meta-item {
+            background: rgba(20, 184, 166, 0.05);
+            padding: 1rem;
+            border-radius: 0.6rem;
+            border-left: 2px solid #14b8a6;
+        }
+
+        .meta-item label {
+            font-weight: 600;
+            color: #14b8a6;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item p {
+            color: #cbd5e1;
+            margin: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.4rem;
+            font-weight: 600;
+        }
+
+        .section {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section h2 {
+            color: #f1f5f9;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #14b8a6;
+        }
+
+        .section p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .apply-section {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .apply-section h2 {
+            color: #f1f5f9;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        .apply-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.6rem;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            box-sizing: border-box;
+            background: rgba(15, 23, 42, 0.5);
+            color: #f1f5f9;
+            min-height: 7rem;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        .apply-form textarea::placeholder {
+            color: #64748b;
+        }
+
+        .apply-form textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .apply-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            color: white;
+            border: none;
+            border-radius: 0.6rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(20, 184, 166, 0.2);
+        }
+
+        .apply-button:hover {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            box-shadow: 0 15px 30px rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(20, 184, 166, 0.2);
+            color: #2dd4bf;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem 0.25rem 0.25rem 0;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>SKILLSYNC</h2>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/marketplace">Marketplace</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="project-detail-container">
+        <div class="project-header">
+            <h1>Project Title</h1>
+            <div class="project-meta">
+                <div class="meta-item">
+                    <label>🎯 Role</label>
+                    <p>Frontend Developer</p>
+                </div>
+                <div class="meta-item">
+                    <label>💡 Skills</label>
+                    <p><span class="badge">React</span><span class="badge">JavaScript</span><span class="badge">CSS</span></p>
+                </div>
+                <div class="meta-item">
+                    <label>📊 Status</label>
+                    <p><span class="status-badge">Open</span></p>
+                </div>
+                <div class="meta-item">
+                    <label>👤 Lead</label>
+                    <p><a href="#" style="color: #14b8a6; text-decoration: none; font-weight: 600;">Lead Name</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>About This Project</h2>
+            <p>This is the detailed description of the project. Add all relevant information about the project goals, requirements, timeline, and any other important details here.</p>
+            <p>Work on exciting features and expand your skillset while collaborating with talented developers.</p>
+        </div>
+
+        <div class="apply-section">
+            <h2>Apply for This Project</h2>
+            <form method="POST" action="#" class="apply-form">
+                <textarea name="message" placeholder="Tell us why you're interested in this project and how you can contribute..." required></textarea>
+                <button type="submit" class="apply-button">Submit Application</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

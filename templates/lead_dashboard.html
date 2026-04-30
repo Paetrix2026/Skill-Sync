@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Dashboard - SKILLSYNC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .lead-dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .lead-dashboard-header {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .lead-dashboard-header h1 {
+            color: #f1f5f9;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .lead-dashboard-header p {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons a {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.6rem;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(20, 184, 166, 0.2);
+        }
+
+        .action-buttons a:hover {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            box-shadow: 0 8px 12px rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section h2 {
+            color: #f1f5f9;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #14b8a6;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            border-color: rgba(20, 184, 166, 0.2);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .card h3 {
+            color: #f1f5f9;
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .card h4 {
+            color: #f1f5f9;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .applications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .application-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-left: 3px solid #14b8a6;
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .application-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(20, 184, 166, 0.2);
+            color: #2dd4bf;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+        }
+
+        .status-completed {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.6rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(20, 184, 166, 0.2);
+        }
+
+        .btn-accept:hover {
+            box-shadow: 0 8px 12px rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-reject {
+            background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-reject:hover {
+            box-shadow: 0 8px 12px rgba(239, 68, 68, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-finish {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-finish:hover {
+            box-shadow: 0 8px 12px rgba(139, 92, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .form-inline {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .form-inline label {
+            color: #cbd5e1;
+            font-weight: 600;
+            margin-right: 0.75rem;
+            display: inline-block;
+        }
+
+        .form-inline input,
+        .form-inline textarea {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.4rem;
+            background: rgba(15, 23, 42, 0.5);
+            color: #f1f5f9;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-inline input:focus,
+        .form-inline textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .form-inline textarea {
+            width: 100%;
+            min-height: 4rem;
+            resize: vertical;
+            margin-top: 0.75rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem;
+            color: #94a3b8;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 0.8rem;
+            border: 1px dashed rgba(148, 163, 184, 0.2);
+        }
+
+        .empty-state a {
+            color: #14b8a6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .empty-state a:hover {
+            text-decoration: underline;
+        }
+
+        .already-rated {
+            color: #86efac;
+            font-weight: 600;
+            padding: 1rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 0.6rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>SKILLSYNC</h2>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/marketplace">Marketplace</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="lead-dashboard-container">
+        <div class="lead-dashboard-header">
+            <h1>👨‍💼 Lead Dashboard</h1>
+            <p>Manage your projects and review applications from collaborators</p>
+            <div class="action-buttons">
+                <a href="/create_project">+ Create New Project</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Your Projects</h2>
+            {% if projects %}
+            <div class="projects-grid">
+                {% for p in projects %}
+                <div class="card">
+                    <h3>{{ p.title }}</h3>
+                    <p>{{ p.description }}</p>
+                    <p><strong>🎯 Role:</strong> {{ p.required_role }}</p>
+                    <p><strong>💡 Skills:</strong></p>
+                    <div>
+                        {% for skill in p.required_skills.split(',') %}
+                        {% set parts = skill.strip().split(':') %}
+                        {% if parts[0] %}
+                        {% set choice = parts[1] if parts|length > 1 else '' %}
+                        <span class="badge {% if 'beginner' in choice %}badge-green{% elif 'intermediate' in choice %}badge-yellow{% elif 'pro' in choice %}badge-red{% endif %}">
+                            {{ parts[0] }}{% if choice %} ({{ choice.split('-')[0].capitalize() }}){% endif %}
+                        </span>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    <p><strong>📊 Status:</strong> <span class="status-badge">{{ p.status if p.status else 'Active' }}</span></p>
+                    {% if p.status == 'open' %}
+                    <form method="POST" action="/project/{{ p.id }}/finish" style="margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(148, 163, 184, 0.1);">
+                        <button type="submit" class="btn-action btn-finish">Finish Project</button>
+                    </form>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>🚀 You haven't created any projects yet.</p>
+                <a href="/create_project" style="margin-top: 1rem; display: inline-block;">Create your first project</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>📋 Pending Applications</h2>
+            {% if applications %}
+            <div class="applications-list">
+                {% for a in applications %}
+                <div class="application-card">
+                    <h4>{{ a.project_title }}</h4>
+                    <p><strong>💬 Candidate Message:</strong></p>
+                    <p style="padding: 0.75rem; background: rgba(15, 23, 42, 0.5); border-radius: 0.4rem; margin-top: 0.5rem;">{{ a.message }}</p>
+                    <p style="margin-top: 1rem;"><strong>Status:</strong> <span class="status-badge status-pending">{{ a.status|upper }}</span></p>
+                    {% if a.status == 'pending' %}
+                    <div class="button-group">
+                        <form method="POST" action="/application/{{ a.id }}/decision" style="flex: 1;">
+                            <input type="hidden" name="status" value="accepted">
+                            <button type="submit" class="btn-action btn-accept">✓ Accept</button>
+                        </form>
+                        <form method="POST" action="/application/{{ a.id }}/decision" style="flex: 1;">
+                            <input type="hidden" name="status" value="rejected">
+                            <button type="submit" class="btn-action btn-reject">✕ Reject</button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>📭 No pending applications yet.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>⭐ Completed Projects & Ratings</h2>
+            {% if completed_projects %}
+            <div class="projects-grid">
+                {% for cp in completed_projects %}
+                <div class="card">
+                    <h3>{{ cp.title }}</h3>
+                    <p><strong>👤 Contributor:</strong> {{ cp.member_name }}</p>
+                    <p>{{ cp.description }}</p>
+                    {% set rated = namespace(value=False) %}
+                    {% for r in ratings %}
+                    {% if r.project_id == cp.id and r.rater_id == session.user_id and r.rated_user_id == cp.member_id %}
+                    {% set rated.value = True %}
+                    {% endif %}
+                    {% endfor %}
+                    {% if not rated.value %}
+                    <form method="POST" action="/rate" class="form-inline">
+                        <input type="hidden" name="project_id" value="{{ cp.id }}">
+                        <input type="hidden" name="rated_user_id" value="{{ cp.member_id }}">
+                        <label for="rating-{{ cp.id }}">Rate out of 10:</label>
+                        <input type="number" id="rating-{{ cp.id }}" name="rating" min="1" max="10" required style="width: 80px;">
+                        <textarea name="comment" placeholder="Optional feedback..."></textarea>
+                        <button type="submit" class="btn-action" style="background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%); color: white; box-shadow: 0 4px 6px rgba(20, 184, 166, 0.2); margin-top: 0.75rem; width: 100%;">Submit Rating</button>
+                    </form>
+                    {% else %}
+                    <div class="already-rated">✓ Already rated this contributor</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>🎯 No completed projects yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

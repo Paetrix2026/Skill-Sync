@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - SKILLSYNC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .marketplace-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .marketplace-header {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .marketplace-header h1 {
+            color: #f1f5f9;
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+        }
+
+        .marketplace-header p {
+            color: #cbd5e1;
+            margin: 0;
+        }
+
+        .projects-section {
+            padding: 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 1.5rem;
+            border-radius: 0.8rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            border-color: rgba(20, 184, 166, 0.2);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .card h3 {
+            color: #f1f5f9;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .card .details {
+            background: rgba(20, 184, 166, 0.05);
+            padding: 1rem;
+            border-radius: 0.6rem;
+            margin: 1rem 0;
+            border-left: 2px solid #14b8a6;
+        }
+
+        .card .details p {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(20, 184, 166, 0.2);
+            color: #2dd4bf;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem 0.25rem 0.25rem 0;
+        }
+
+        .apply-form {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .apply-form textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.6rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            box-sizing: border-box;
+            background: rgba(15, 23, 42, 0.5);
+            color: #f1f5f9;
+            min-height: 5rem;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        .apply-form textarea::placeholder {
+            color: #64748b;
+        }
+
+        .apply-form textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+        }
+
+        .apply-button {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            color: white;
+            border: none;
+            border-radius: 0.6rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(20, 184, 166, 0.2);
+        }
+
+        .apply-button:hover {
+            background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+            box-shadow: 0 8px 12px rgba(20, 184, 166, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 0.8rem;
+            border: 1px dashed rgba(148, 163, 184, 0.2);
+            color: #94a3b8;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>SKILLSYNC</h2>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile/{{ session.get('user_id', '') }}">Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="marketplace-container">
+        <div class="marketplace-header">
+            <h1>🚀 Project Marketplace</h1>
+            <p>Discover and apply to exciting collaborative projects</p>
+        </div>
+
+        <div class="projects-section">
+            {% if projects %}
+            <div class="projects-grid">
+                {% for p in projects %}
+                <div class="card">
+                    <h3>{{ p.title }}</h3>
+                    <p>{{ p.description }}</p>
+                    <div class="details">
+                        <p><strong>🎯 Role:</strong> <span class="badge">{{ p.required_role }}</span></p>
+                        <p><strong>💡 Skills:</strong></p>
+                        <div>
+                            {% for skill in p.required_skills.split(',') %}
+                            {% set parts = skill.strip().split(':') %}
+                            {% if parts[0] %}
+                            {% set choice = parts[1] if parts|length > 1 else '' %}
+                            <span class="badge {% if 'beginner' in choice %}badge-green{% elif 'intermediate' in choice %}badge-yellow{% elif 'pro' in choice %}badge-red{% endif %}">
+                                {{ parts[0] }}{% if choice %} ({{ choice.split('-')[0].capitalize() }}){% endif %}
+                            </span>
+                            {% endif %}
+                        {% endfor %}
+                        </div>
+                    </div>
+
+                    <form method="POST" action="/apply/{{ p.id }}" class="apply-form">
+                        <textarea name="message" placeholder="Tell us why you're interested in this project..." required></textarea>
+                        <button type="submit" class="apply-button">Apply Now</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>🔍 No projects available at the moment.</p>
+                <p style="margin-top: 1rem; color: #64748b;">Check back soon or create your own project!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
